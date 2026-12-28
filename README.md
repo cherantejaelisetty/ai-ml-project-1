@@ -12,3 +12,6 @@ Binary classification project predicting Titanic passenger survival using NumPy,
 - Split data using an 80/20 stratified train/test split (`random_state=42`).
 - Trained and evaluated **Logistic Regression** (with `StandardScaler`) and **Decision Tree** (`max_depth=4`).
 - Saved confusion matrices, classification reports, and decision tree visualization in `notebooks/week2_modeling.ipynb`.
+
+### Feature Scaling Justification (W2D3)
+**Why scaling matters:** Distance-based and gradient-based algorithms (like KNN, SVM, K-Means, and Logistic Regression) are sensitive to feature magnitude. Without scaling, `fare` (ranging roughly 0–512) would dominate `age` (0–80) in distance calculations and slow down gradient descent convergence. `StandardScaler` works well when features are roughly normal or have outliers, while `MinMaxScaler` compresses values cleanly into `[0, 1]`. Tree-based models (like Decision Trees and Random Forests) do not require scaling.
